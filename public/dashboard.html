@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DMT Chatbot - Bảng điều khiển</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="dashboard">
+    <div class="page-wrapper dashboard-wrapper">
+        <header class="top-nav dashboard-nav">
+            <div class="brand">
+                <div class="logo">H</div>
+                <div class="brand-text">
+                    <p class="brand-title">DMT CHATBOT AL • KHU VỰC BẢO MẬT</p>
+                    <p class="brand-sub">Xin chào, <span id="user-name">Sinh viên</span></p>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <button id="logout-btn" class="primary-outline">Đăng xuất</button>
+            </div>
+        </header>
+
+        <main class="content">
+            <section class="chat-area">
+                <div class="chat-card">
+                    <header class="chat-card__header">
+                        <div>
+                            <p class="title">Chatbot Hỗ trợ sinh viên DMT</p>
+                            <p class="subtitle">Các cuộc hội thoại sẽ gắn với tài khoản của bạn</p>
+                        </div>
+                        <span id="char-count">0 / 3000</span>
+                    </header>
+
+                    <div id="chat-history" class="chat-history"></div>
+
+                    <form id="chat-form">
+                        <textarea id="chat-input" maxlength="3000" placeholder="Nhập câu hỏi của bạn..."></textarea>
+                        <div class="chat-actions">
+                            <select id="department-select" data-placeholder="Chọn khoa/phòng ban">
+                                <option value="">Chọn khoa/phòng ban</option>
+                            </select>
+                            <button type="submit" class="send-btn">Gửi</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section class="quick-questions">
+                <header>
+                    <h2>Câu hỏi phổ biến</h2>
+                </header>
+                <div class="slider" id="quick-slider">
+                    <div id="quick-question-track" class="slider-track"></div>
+                </div>
+                <div class="quick-scrollbar">
+                    <button id="slider-prev" aria-label="Câu trước">&#9664;</button>
+                    <div class="scroll-track">
+                        <div class="scroll-thumb" id="slider-thumb"></div>
+                    </div>
+                    <button id="slider-next" aria-label="Câu tiếp theo">&#9654;</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
+
+

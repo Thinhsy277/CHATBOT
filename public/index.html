@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DMT AL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="landing">
+    <div class="page-wrapper">
+        <header class="top-nav">
+            <div class="brand">
+                <div class="logo">H</div>
+                <div class="brand-text">
+                    <p class="brand-title">DMT AL</p>
+                    <p class="brand-sub">Luôn sẵn sàng đồng hành cùng sinh viên</p>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <button id="new-chat-btn" class="ghost-btn">+ Cuộc trò chuyện mới</button>
+                <a href="#" class="link-btn" id="to-home">Trở về trang chủ</a>
+                <button id="login-btn" class="primary-outline">Đăng nhập</button>
+            </div>
+        </header>
+
+        <main class="content">
+            <section class="hero">
+                <div class="hero-avatar"></div>
+                <div>
+                    <h1>DMT Chatbot AI xin chào!</h1>
+                    <p>Nếu bạn có thắc mắc liên quan đến công tác chăm lo đời sống, dịch vụ hỗ trợ, chế độ chính sách, học bổng, bảo hiểm y tế, tham vấn tâm lý và các hoạt động giáo dục, rèn luyện dành cho sinh viên đang học tại DMT. Xin mời bạn đặt câu hỏi, DMT Student Support AI Chatbot sẵn sàng hỗ trợ.</p>
+                </div>
+            </section>
+
+            <section class="chat-area">
+                <div class="chat-card">
+                    <header class="chat-card__header">
+                        <div>
+                            <p class="title">Nhắn tin cho DMT CHATBOT AI</p>
+                            <p class="subtitle">Mỗi câu hỏi tối đa 3000 ký tự</p>
+                        </div>
+                        <span id="char-count">0 / 3000</span>
+                    </header>
+
+                    <div id="chat-history" class="chat-history"></div>
+
+                    <form id="chat-form">
+                        <textarea id="chat-input" maxlength="3000" placeholder="Nhập câu hỏi của bạn..."></textarea>
+                        <div class="chat-actions">
+                            <select id="department-select" data-placeholder="Tất cả các khoa">
+                                <option value="">Tất cả các khoa</option>
+                            </select>
+                            <button type="submit" class="send-btn">Gửi</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section class="quick-questions">
+                <header>
+                    <h2>Câu hỏi phổ biến</h2>
+                </header>
+                <div class="slider" id="quick-slider">
+                    <div id="quick-question-track" class="slider-track"></div>
+                </div>
+                <div class="quick-scrollbar">
+                    <button id="slider-prev" aria-label="Câu trước">&#9664;</button>
+                    <div class="scroll-track">
+                        <div class="scroll-thumb" id="slider-thumb"></div>
+                    </div>
+                    <button id="slider-next" aria-label="Câu tiếp theo">&#9654;</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="auth-modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div class="modal-tabs">
+                <button data-tab="login" class="tab active">Đăng nhập</button>
+                <button data-tab="register" class="tab">Đăng ký</button>
+                <button data-tab="forgot" class="tab">Quên mật khẩu</button>
+            </div>
+
+            <div class="tab-content active" id="tab-login">
+                <form id="login-form">
+                    <label>Email hoặc Số điện thoại</label>
+                    <input type="text" name="identifier" placeholder="user@DMT.edu.vn" required>
+                    <label>Mật khẩu</label>
+                    <input type="password" name="password" placeholder="••••••" required>
+                    <button type="submit" class="primary-btn">Tiếp tục</button>
+                </form>
+            </div>
+
+            <div class="tab-content" id="tab-register">
+                <form id="register-form">
+                    <label>Họ và tên</label>
+                    <input type="text" name="fullName" required>
+                    <label>Email DMT</label>
+                    <input type="email" name="email" required>
+                    <label>Số điện thoại</label>
+                    <input type="tel" name="phone" required>
+                    <label>Phòng ban phụ trách</label>
+                    <select name="departmentId" id="register-department" data-placeholder="Chọn khoa/phòng ban">
+                        <option value="">Chọn khoa/phòng ban</option>
+                    </select>
+                    <label>Mật khẩu</label>
+                    <input type="password" name="password" minlength="6" required>
+                    <button type="submit" class="primary-btn">Đăng ký ngay</button>
+                </form>
+            </div>
+
+            <div class="tab-content" id="tab-forgot">
+                <form id="forgot-form">
+                    <label>Email đăng ký</label>
+                    <input type="email" name="email" required>
+                    <button type="submit" class="primary-btn">Gửi yêu cầu</button>
+                </form>
+                <form id="reset-form" class="reset-form">
+                    <label>Mã đặt lại (token)</label>
+                    <input type="text" name="token" required>
+                    <label>Mật khẩu mới</label>
+                    <input type="password" name="newPassword" minlength="6" required>
+                    <button type="submit" class="primary-btn">Đổi mật khẩu</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
